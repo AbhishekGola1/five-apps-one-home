@@ -61,3 +61,22 @@ h2 { font-size: var(--t-title); margin: var(--s4) 0 var(--s2); }
 .row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .swatch { height: 48px; border-radius: var(--radius); border: 1px solid var(--line); }
 .space { height: 16px; background: var(--primary); }
+
+/* App layout and navigation */
+.app { display: flex; min-height: 100vh; }
+.side { width: 200px; flex-shrink: 0; padding: var(--s3); border-right: 1px solid var(--line); background: var(--surface); }
+.side select { display: block; width: 100%; margin-top: var(--s1); }
+.nav { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s3); }
+.nav a { padding: var(--s2); border-radius: var(--radius); color: var(--soft); text-decoration: none; }
+.nav a[aria-current] { background: var(--bg); color: var(--text); font-weight: 600; }
+.app .page { flex: 1; min-width: 0; width: 100%; }
+
+@media (max-width: 700px) {
+  .app { display: block; padding-bottom: 64px; }
+  .side { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .nav { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; margin: 0; padding: var(--s1); flex-direction: row; justify-content: space-around; overflow-x: auto; background: var(--surface); border-top: 1px solid var(--line); }
+  .nav a { font-size: var(--t-small); padding: var(--s2) var(--s1); }
+  .app .table, .app .table tbody, .app .table td { display: block; }
+  .app .table tr { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .app .table td { border: 0; padding: var(--s1) var(--s3); }
+}
