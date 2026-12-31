@@ -80,3 +80,6 @@ h2 { font-size: var(--t-title); margin: var(--s4) 0 var(--s2); }
   .app .table tr { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
   .app .table td { border: 0; padding: var(--s1) var(--s3); }
 }
+
+/* Links */
+a { color: var(--primary); }
