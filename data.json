@@ -1,0 +1,212 @@
+{
+  "today": "2026-11-20",
+  "clients": [
+    {
+      "id": "c1",
+      "name": "Sunrise Foods",
+      "contact": "Kavita Rao"
+    },
+    {
+      "id": "c2",
+      "name": "Kestrel Motors",
+      "contact": "Daniel Iyer"
+    },
+    {
+      "id": "c3",
+      "name": "Bloom Skincare",
+      "contact": "Meera Nair"
+    },
+    {
+      "id": "c4",
+      "name": "Northwind Telecom",
+      "contact": "Sameer Khan"
+    },
+    {
+      "id": "c5",
+      "name": "Halo Jewellers",
+      "contact": "Farah Ali"
+    }
+  ],
+  "messages": [
+    {
+      "clientId": "c1",
+      "date": "2026-11-19",
+      "from": "Kavita Rao",
+      "text": "The captions look good. Can we see the revised storyboard by Monday?"
+    },
+    {
+      "clientId": "c2",
+      "date": "2026-11-18",
+      "from": "Daniel Iyer",
+      "text": "We are still checking the script internally."
+    },
+    {
+      "clientId": "c3",
+      "date": "2026-11-20",
+      "from": "Meera Nair",
+      "text": "The colour on the hero film feels too warm. Please revise."
+    },
+    {
+      "clientId": "c4",
+      "date": "2026-11-17",
+      "from": "Sameer Khan",
+      "text": "Please share the final delivery date."
+    },
+    {
+      "clientId": "c5",
+      "date": "2026-11-19",
+      "from": "Farah Ali",
+      "text": "Approved the thumbnails. Send the invoice."
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "clientId": "c1",
+      "name": "Oats launch film",
+      "status": "On track",
+      "waitingOn": "client",
+      "due": "2026-11-23",
+      "next": "Client to approve storyboard v2"
+    },
+    {
+      "id": "p2",
+      "clientId": "c2",
+      "name": "EV 30s film",
+      "status": "Blocked",
+      "waitingOn": "client",
+      "due": "2026-11-20",
+      "next": "Client to approve script"
+    },
+    {
+      "id": "p3",
+      "clientId": "c3",
+      "name": "Glow hero film",
+      "status": "At risk",
+      "waitingOn": "us",
+      "due": "2026-11-20",
+      "next": "Revise the colour grade"
+    },
+    {
+      "id": "p4",
+      "clientId": "c4",
+      "name": "5G campaign",
+      "status": "Late",
+      "waitingOn": "us",
+      "due": "2026-11-18",
+      "next": "Apply edit feedback"
+    },
+    {
+      "id": "p5",
+      "clientId": "c5",
+      "name": "Bridal social pack",
+      "status": "On track",
+      "waitingOn": "us",
+      "due": "2026-11-25",
+      "next": "Export final thumbnails"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "INV-201",
+      "clientId": "c1",
+      "amount": 180000,
+      "due": "2026-11-15",
+      "status": "Overdue",
+      "waitingOn": "client"
+    },
+    {
+      "id": "INV-202",
+      "clientId": "c2",
+      "amount": 250000,
+      "due": "2026-11-28",
+      "status": "Sent",
+      "waitingOn": "client"
+    },
+    {
+      "id": "INV-203",
+      "clientId": "c3",
+      "amount": 90000,
+      "due": "2026-11-20",
+      "status": "Draft",
+      "waitingOn": "us"
+    },
+    {
+      "id": "INV-204",
+      "clientId": "c4",
+      "amount": 320000,
+      "due": "2026-11-10",
+      "status": "Overdue",
+      "waitingOn": "client"
+    },
+    {
+      "id": "INV-205",
+      "clientId": "c5",
+      "amount": 75000,
+      "due": "2026-11-20",
+      "status": "Draft",
+      "waitingOn": "us"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "h1",
+      "name": "Isha Bose",
+      "role": "Editor",
+      "stage": "Interview",
+      "waitingOn": "us",
+      "date": "2026-11-20",
+      "projectId": "p4"
+    },
+    {
+      "id": "h2",
+      "name": "Rohan Das",
+      "role": "Motion designer",
+      "stage": "Offer sent",
+      "waitingOn": "candidate",
+      "date": "2026-11-23",
+      "projectId": "p1"
+    },
+    {
+      "id": "h3",
+      "name": "Tara Sen",
+      "role": "Copywriter",
+      "stage": "Screening",
+      "waitingOn": "us",
+      "date": "2026-11-21",
+      "projectId": "p5"
+    }
+  ],
+  "deals": [
+    {
+      "id": "d1",
+      "clientId": "c1",
+      "name": "Festive campaign 2027",
+      "value": 900000,
+      "stage": "Proposal sent",
+      "waitingOn": "client",
+      "date": "2026-11-24",
+      "next": "Follow up on proposal"
+    },
+    {
+      "id": "d2",
+      "clientId": "c3",
+      "name": "Retainer renewal",
+      "value": 1200000,
+      "stage": "Negotiation",
+      "waitingOn": "us",
+      "date": "2026-11-20",
+      "next": "Send revised quote"
+    },
+    {
+      "id": "d3",
+      "clientId": "c4",
+      "name": "Product explainer series",
+      "value": 450000,
+      "stage": "New",
+      "waitingOn": "us",
+      "date": "2026-11-22",
+      "next": "Book discovery call"
+    }
+  ]
+}
