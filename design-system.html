@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Design system</h1>
+
+    <h2>Colours</h2>
+    <div class="grid">
+      <div><div class="swatch" style="background: var(--bg)"></div><span class="small">--bg</span></div>
+      <div><div class="swatch" style="background: var(--surface)"></div><span class="small">--surface</span></div>
+      <div><div class="swatch" style="background: var(--line)"></div><span class="small">--line</span></div>
+      <div><div class="swatch" style="background: var(--text)"></div><span class="small">--text</span></div>
+      <div><div class="swatch" style="background: var(--soft)"></div><span class="small">--soft</span></div>
+      <div><div class="swatch" style="background: var(--primary)"></div><span class="small">--primary</span></div>
+      <div><div class="swatch" style="background: var(--us)"></div><span class="small">--us</span></div>
+      <div><div class="swatch" style="background: var(--client)"></div><span class="small">--client</span></div>
+      <div><div class="swatch" style="background: var(--danger)"></div><span class="small">--danger</span></div>
+      <div><div class="swatch" style="background: var(--ok)"></div><span class="small">--ok</span></div>
+    </div>
+
+    <h2>Type scale</h2>
+    <h1>Page title, 28px</h1>
+    <h2>Section title, 18px</h2>
+    <p>Body text, 14px</p>
+    <p class="small">Small text, 12px</p>
+
+    <h2>Spacing (4, 8, 16, 24, 40px)</h2>
+    <div class="row">
+      <div class="space" style="width: var(--s1)"></div>
+      <div class="space" style="width: var(--s2)"></div>
+      <div class="space" style="width: var(--s3)"></div>
+      <div class="space" style="width: var(--s4)"></div>
+      <div class="space" style="width: var(--s5)"></div>
+    </div>
+
+    <h2>Button</h2>
+    <div class="row"><button class="btn primary">Primary</button> <button class="btn">Secondary</button></div>
+
+    <h2>Input</h2>
+    <input class="input" placeholder="Search clients" aria-label="Search clients">
+
+    <h2>Table row</h2>
+    <table class="table"><tr><td>Glow hero film</td><td>Bloom Skincare</td><td><span class="tag us">Waiting on us</span></td></tr></table>
+
+    <h2>Status tag</h2>
+    <div class="row"><span class="tag us">Waiting on us</span> <span class="tag client">Waiting on client</span> <span class="tag danger">Late</span> <span class="tag ok">On track</span></div>
+
+    <h2>Card</h2>
+    <div class="card"><strong>Card title</strong><div class="small">Supporting detail goes here.</div></div>
+
+    <h2>Tabs</h2>
+    <div class="tabs"><button class="tab" aria-selected="true">Projects</button><button class="tab" aria-selected="false">Invoices</button></div>
+
+    <h2>Empty state</h2>
+    <div class="empty">Nothing needs your attention today.</div>
+
+    <h2>Alert</h2>
+    <div class="alert">1 invoice is overdue.</div>
+  </main>
+</body>
+</html>

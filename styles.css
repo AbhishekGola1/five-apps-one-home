@@ -1,0 +1,63 @@
+/* Tokens */
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --line: #e2e2dd; --text: #1f1f1c; --soft: #66665e;
+  --primary: #2f5bd0; --on-primary: #ffffff;
+  --us: #b4460b; --client: #6b3fb5; --danger: #c0362c; --ok: #2f7d4a;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px;
+  --t-small: 12px; --t-body: 14px; --t-title: 18px; --t-page: 28px;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #171716; --surface: #222220; --line: #383834; --text: #eeeee8; --soft: #a5a59b;
+    --primary: #8aa8ff; --on-primary: #111111;
+    --us: #ff9a5c; --client: #bd9cff; --danger: #ff7b6e; --ok: #7ccf97;
+  }
+}
+
+/* Type */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--t-body)/1.5 system-ui, "Segoe UI", sans-serif; }
+h1 { font-size: var(--t-page); margin: 0 0 var(--s3); }
+h2 { font-size: var(--t-title); margin: var(--s4) 0 var(--s2); }
+.small { font-size: var(--t-small); color: var(--soft); }
+.page { max-width: 960px; margin: 0 auto; padding: var(--s4) var(--s3); }
+
+/* 1. Button */
+.btn { font: inherit; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); cursor: pointer; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* 2. Input */
+.input { font: inherit; padding: var(--s2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); max-width: 100%; }
+
+/* 3. Table row */
+.table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.table td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* 4. Status tag */
+.tag { display: inline-block; font-size: var(--t-small); padding: 0 var(--s2); border: 1px solid currentColor; border-radius: 99px; color: var(--soft); white-space: nowrap; }
+.tag.us { color: var(--us); }
+.tag.client { color: var(--client); }
+.tag.danger { color: var(--danger); }
+.tag.ok { color: var(--ok); }
+
+/* 5. Card */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
+
+/* 6. Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s3); border-bottom: 1px solid var(--line); }
+.tab { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--s2) 0; color: var(--soft); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--primary); }
+
+/* 7. Empty state */
+.empty { text-align: center; padding: var(--s5) var(--s3); color: var(--soft); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+/* 8. Alert */
+.alert { padding: var(--s3); border-left: 4px solid var(--danger); background: var(--surface); border-radius: var(--radius); }
+
+/* Design system page only */
+.row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.swatch { height: 48px; border-radius: var(--radius); border: 1px solid var(--line); }
+.space { height: 16px; background: var(--primary); }
