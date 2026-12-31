@@ -35,6 +35,47 @@ const SECTIONS = {
     esc(clientName(d.clientId)), money(d.value), tag(d.stage), waiting(d.waitingOn), day(d.date)])),
 };
 
+// Home: everything late, due today or blocked, split by whose move is next.
+function home() {
+  const allowed = ROLES[role];
+  const items = [];
+  const add = (part, title, clientId, date, who, blocked) => {
+    if (!allowed.includes(part) || (date > data.today && !blocked)) return;
+    items.push({ part, title, clientId, date, who, blocked });
+  };
+  data.projects.forEach((p) => add("projects", `${p.name}: ${p.next}`, p.clientId, p.due, p.waitingOn, p.status === "Blocked"));
+  data.invoices.forEach((i) => add("finance", `${i.id}, ${money(i.amount)}, ${i.status}`, i.clientId, i.due, i.waitingOn));
+  data.candidates.forEach((h) => add("hiring", `${h.name}: ${h.role}, ${h.stage}`, null, h.date, h.waitingOn));
+  data.deals.forEach((d) => add("sales", `${d.name}: ${d.next}`, d.clientId, d.date, d.waitingOn));
+  items.sort((a, b) => a.date.localeCompare(b.date));
+
+  const state = (i) => i.blocked ? tag("Blocked", "danger")
+    : i.date < data.today ? tag(`Late since ${day(i.date)}`, "danger") : tag("Due today");
+
+  const group = (title, who, kind) => {
+    const list = items.filter((i) => i.who === who);
+    return `<h2>${tag(title, kind)} ${list.length}</h2>` + table(list.map((i) => [
+      `<strong>${esc(i.title)}</strong><div class="small">${TITLES[i.part]}${i.clientId ? " · " + esc(clientName(i.clientId)) : ""}</div>`,
+      state(i)]));
+  };
+
+  // Messages from the last two days.
+  const since = new Date(data.today);
+  since.setDate(since.getDate() - 1);
+  const recent = data.messages
+    .filter((m) => m.date >= since.toISOString().slice(0, 10))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const late = items.filter((i) => i.date < data.today).length;
+
+  return `<p class="small">Today is ${day(data.today)}</p>`
+    + (late ? `<div class="alert">${late} ${late === 1 ? "item is" : "items are"} late.</div>` : "")
+    + group("Waiting on us", "us", "us")
+    + group("Waiting on client", "client", "client")
+    + `<h2>Latest from clients</h2>`
+    + table(recent.map((m) => [
+      `<strong>${esc(clientName(m.clientId))}</strong><div>“${esc(m.text)}”</div><div class="small">${esc(m.from)} · ${day(m.date)}</div>`]));
+}
+
 function render() {
   const allowed = ["home", ...ROLES[role]];
   let page = location.hash.slice(1) || "home";
@@ -44,7 +85,7 @@ function render() {
     .map((key) => `<a href="#${key}" ${key === page ? 'aria-current="page"' : ""}>${TITLES[key]}</a>`)
     .join("") + `<a href="design-system.html">Design</a>`;
 
-  const body = page === "home" ? `<div class="empty">Home is the next step.</div>` : SECTIONS[page]();
+  const body = page === "home" ? home() : SECTIONS[page]();
   document.getElementById("view").innerHTML = `<h1>${TITLES[page]}</h1>${body}`;
   document.title = `${TITLES[page]} · Workspace`;
 }
